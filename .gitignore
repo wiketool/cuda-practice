@@ -1,2 +1,5 @@
 blur
 *.txt
+gemm
+*.ncu-rep
+*.nsys-rep
