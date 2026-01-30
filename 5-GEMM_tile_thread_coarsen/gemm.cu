@@ -62,6 +62,12 @@ __global__ void gemm_tile_kernel(float* a, float* b, float* out, unsigned int n,
 
 constexpr unsigned int COARSEN_FACTOR = 4;
 // 现在仅对Global mem->shared_mem这一段Coarsen优化
+/**
+ * TODO: 不要为了粗化而扩大 Output Tile 的尺寸（因为那会导致 Shared Mem
+ * 不够用）。 保持 Output Tile 尺寸不变（与 Shared Mem
+ * 匹配），减少线程数量，让每个线程利用寄存器计算更多数据。 这才是 GEMM
+ * 优化的正道。
+ */
 __global__ void gemm_tile_thread_coarsen(float* a, float* b, float* out,
                                          unsigned int n, unsigned int k,
                                          unsigned int m) {
@@ -108,6 +114,12 @@ __global__ void gemm_tile_thread_coarsen(float* a, float* b, float* out,
       out[row * m + col] = sum[c];
     }
   }
+};
+
+__global__ void gemm_register_tiling(float* a, float* b, float* out,
+                                     unsigned int n, unsigned int k,
+                                     unsigned int m) {
+
 };
 
 int main() {
