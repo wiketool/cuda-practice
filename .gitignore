@@ -3,3 +3,4 @@ blur
 gemm
 *.ncu-rep
 *.nsys-rep
+conv
