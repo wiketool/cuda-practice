@@ -4,3 +4,4 @@ gemm
 *.ncu-rep
 *.nsys-rep
 conv
+*.bin
