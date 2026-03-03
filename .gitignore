@@ -1,7 +1,9 @@
 blur
-*.txt
 gemm
 *.ncu-rep
 *.nsys-rep
 conv
 *.bin
+build/
+compile_commands.json
+.cache

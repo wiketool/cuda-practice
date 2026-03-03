@@ -1,0 +1,9 @@
+CompileFlags:
+  Remove:
+    - "-forward-unknown-to-host-compiler"
+    - "--generate-code=*"
+    - "--expt-relaxed-constexpr"
+  Add:
+    - "-I/mnt/n0/rjc/cuda-practice/include"
+    - "-I/mnt/n0/rjc/cuda-practice/src"
+    - "-I/usr/local/cuda/include"
