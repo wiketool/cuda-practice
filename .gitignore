@@ -7,3 +7,4 @@ conv
 build/
 compile_commands.json
 .cache
+build-debug

@@ -24,6 +24,12 @@ endif()
 include_directories(include)
 include_directories("/usr/local/cuda/include")
 
+# Enable debuggable host/device code in Debug builds.
+add_compile_options(
+  "$<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:CXX>>:-O0;-g3>"
+  "$<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:CUDA>>:-O0;-g;-G>"
+)
+
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
     "src/ops/*.cu"
 )
@@ -33,3 +39,7 @@ add_executable(vec_add
     ${SRC_FILES}
 )
 
+add_executable(sgemm
+    src/sgemm.cpp
+    ${SRC_FILES}
+)
