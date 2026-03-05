@@ -28,13 +28,13 @@ int main(int argc, char** argv) {
   cudaMemcpy(b_dev, b, size * sizeof(float), cudaMemcpyHostToDevice);
   cudaDeviceSynchronize();
   CudaEventTimer timer;
-  timer.Start();
+  timer.start();
   ops::vec_add_f32_v1<128>(a_dev, b_dev, c_dev, size);
   cudaDeviceSynchronize();
   printf("Vec add: %f ms \n", timer.StopMillis());
 
 
-  timer.Start();
+  timer.start();
   ops::vec_add_f32_v2<128>(a_dev, b_dev, c_dev, size);
   cudaDeviceSynchronize();
   printf("Vec add: %f ms \n", timer.StopMillis());

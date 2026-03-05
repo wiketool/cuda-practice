@@ -7,3 +7,5 @@ CompileFlags:
     - "-I/mnt/n0/rjc/cuda-practice/include"
     - "-I/mnt/n0/rjc/cuda-practice/src"
     - "-I/usr/local/cuda/include"
+  If:
+    PathExclude: [build/.*, old/.*]

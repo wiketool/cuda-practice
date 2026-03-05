@@ -14,7 +14,7 @@ class CudaEventTimer {
     cudaEventDestroy(stop_);
   }
 
-  void Start() { CUDA_CHECK(cudaEventRecord(start_)); }
+  void start() { CUDA_CHECK(cudaEventRecord(start_)); }
 
   float StopMillis() {
     CUDA_CHECK(cudaEventRecord(stop_));
