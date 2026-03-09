@@ -53,3 +53,8 @@ add_executable(dotprod
     src/dotprod.cpp
     ${SRC_FILES}
 )
+
+add_executable(scan
+    src/scan.cpp
+    ${SRC_FILES}
+)
