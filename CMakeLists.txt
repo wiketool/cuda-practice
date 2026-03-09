@@ -58,3 +58,8 @@ add_executable(scan
     src/scan.cpp
     ${SRC_FILES}
 )
+
+add_executable(mat_transpose
+    src/mat_transpose.cpp
+    ${SRC_FILES}
+)
