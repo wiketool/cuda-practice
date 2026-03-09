@@ -43,3 +43,13 @@ add_executable(sgemm
     src/sgemm.cpp
     ${SRC_FILES}
 )
+
+add_executable(reduce
+    src/reduce.cpp
+    ${SRC_FILES}
+)
+
+add_executable(dotprod
+    src/dotprod.cpp
+    ${SRC_FILES}
+)
